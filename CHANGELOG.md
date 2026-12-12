@@ -6,6 +6,10 @@ All notable changes to Roster are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Favicon**: the browser tab now shows the Roster ▣ symbol. Thanks to Berrybon (#21).
+
 ## [0.36.0] - 2026-12-10
 
 ### Added
