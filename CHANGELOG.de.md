@@ -6,6 +6,8 @@ Alle nennenswerten Änderungen an Roster stehen hier. Das Format folgt
 
 ## [Unreleased]
 
+## [0.36.1] - 2026-12-12
+
 ### Hinzugefügt
 
 - **Favicon**: Der Browser-Tab zeigt jetzt das ▣-Symbol von Roster. Danke an Berrybon (#21).
@@ -649,7 +651,8 @@ Alle nennenswerten Änderungen an Roster stehen hier. Das Format folgt
 - Proxmox-Gäste über den Agent auf dem PVE-Host (Start/Stop, Backup-Status).
 - Temperatursensoren mit Verlauf und Check `temperature`.
 
-[Unreleased]: https://github.com/boonkerz/roster/compare/v0.36.0...HEAD
+[Unreleased]: https://github.com/boonkerz/roster/compare/v0.36.1...HEAD
+[0.36.1]: https://github.com/boonkerz/roster/compare/v0.36.0...v0.36.1
 [0.36.0]: https://github.com/boonkerz/roster/compare/v0.35.0...v0.36.0
 [0.35.0]: https://github.com/boonkerz/roster/compare/v0.34.0...v0.35.0
 [0.34.0]: https://github.com/boonkerz/roster/compare/v0.33.2...v0.34.0
