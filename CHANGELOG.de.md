@@ -10,6 +10,10 @@ Alle nennenswerten Änderungen an Roster stehen hier. Das Format folgt
 
 - **Favicon**: Der Browser-Tab zeigt jetzt das ▣-Symbol von Roster. Danke an Berrybon (#21).
 
+### Behoben
+
+- **Rootkit-Scan: Fehlalarme in LXC-Containern**: Shebang-Skripte aus „Skript ausführen“ landen nicht mehr ausführbar in `/tmp`, sondern im Zustandsverzeichnis des Agents, und wurden so nicht mehr als „ausführbare Datei in Temp-Verzeichnis“ gemeldet. Standard-Gerätedateien wie `/dev/null` oder `/dev/tty1`, die LXC als reguläre Dateien bereitstellt, gelten nur noch in Containern als unauffällig; auf echten Hosts bleiben sie ein Fund. Danke an Berrybon (#22).
+
 ## [0.36.0] - 2026-12-10
 
 ### Hinzugefügt

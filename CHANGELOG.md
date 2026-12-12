@@ -10,6 +10,10 @@ All notable changes to Roster are documented here. The format follows
 
 - **Favicon**: the browser tab now shows the Roster ▣ symbol. Thanks to Berrybon (#21).
 
+### Fixed
+
+- **Rootkit scan: false alarms in LXC containers**: shebang scripts from "Run script" no longer land executable in `/tmp` but in the agent's state directory, so they are no longer reported as "executable file in temp directory". Standard device files such as `/dev/null` or `/dev/tty1`, which LXC provides as regular files, are only treated as harmless inside containers; on real hosts they remain a finding. Thanks to Berrybon (#22).
+
 ## [0.36.0] - 2026-12-10
 
 ### Added
