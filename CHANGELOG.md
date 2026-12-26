@@ -6,6 +6,8 @@ All notable changes to Roster are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.42.2] - 2026-12-26
+
 ### Fixed
 
 - Windows agent log: `C:\ProgramData\Roster\agent.log` stayed empty on every Windows service since 0.18.12. The agent wrote to stderr first, which a service doesn't have, and the combined writer stopped there; it now writes only to the file (#42).
@@ -761,7 +763,8 @@ All notable changes to Roster are documented here. The format follows
 - Proxmox guests via the agent on the PVE host (start/stop, backup status).
 - Temperature sensors with history and `temperature` check.
 
-[Unreleased]: https://github.com/boonkerz/roster/compare/v0.42.1...HEAD
+[Unreleased]: https://github.com/boonkerz/roster/compare/v0.42.2...HEAD
+[0.42.2]: https://github.com/boonkerz/roster/compare/v0.42.1...v0.42.2
 [0.42.1]: https://github.com/boonkerz/roster/compare/v0.42.0...v0.42.1
 [0.42.0]: https://github.com/boonkerz/roster/compare/v0.41.0...v0.42.0
 [0.41.0]: https://github.com/boonkerz/roster/compare/v0.40.0...v0.41.0
