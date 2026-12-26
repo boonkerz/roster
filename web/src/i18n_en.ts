@@ -2134,6 +2134,7 @@ export const EN: Record<string, string> = {
   "winget-Installation eingereiht – danach erneut suchen. Ergebnis unter „Ausführen“.": "winget installation queued – search again afterwards. Result under \"Run\".",
   "winget jetzt installieren": "Install winget now",
   "Agent-Update fehlgeschlagen": "Agent update failed",
+  "Vollständige Ausgabe anzeigen": "Show full output",
   "Agent {from} jetzt auf {to} aktualisieren": "Update agent {from} to {to} now",
   "Agent auf „{host}\" jetzt auf {to} aktualisieren? Der Agent startet dabei neu.": "Update the agent on \"{host}\" to {to} now? The agent restarts in the process.",
   "Agent aktualisieren": "Update agent",

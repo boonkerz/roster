@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { Fragment, useEffect, useMemo, useState } from "react";
 import { FSMO_LABELS } from "../dcInfo";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -70,6 +70,7 @@ export function DevicePanel({ id, focusTab, focusKey }: { id: string; focusTab?:
   }, [focusKey]); // eslint-disable-line react-hooks/exhaustive-deps
   const [swFilter, setSwFilter] = useState("");
   const [runScriptId, setRunScriptId] = useState("");
+  const [openCmd, setOpenCmd] = useState<string | null>(null);
   const [histCheck, setHistCheck] = useState<CheckResult | null>(null);
   const [aptMode, setAptMode] = useState<"full" | "safe">("full");
   const [phased, setPhased] = useState(false);
@@ -909,7 +910,8 @@ export function DevicePanel({ id, focusTab, focusKey }: { id: string; focusTab?:
                   <thead><tr><th>{t("Skript")}</th><th>{t("Status")}</th><th>Exit</th><th>{t("Zeit")}</th><th>{t("Ausgabe")}</th></tr></thead>
                   <tbody>
                     {device.commands!.map((c) => (
-                      <tr key={c.id}>
+                      <Fragment key={c.id}>
+                      <tr>
                         <td>{c.label}</td>
                         <td style={{ whiteSpace: "nowrap" }}>
                           {c.status === "done"
@@ -924,8 +926,19 @@ export function DevicePanel({ id, focusTab, focusKey }: { id: string; focusTab?:
                         </td>
                         <td>{c.status === "done" ? c.exit_code : "—"}</td>
                         <td className="muted">{relTime(c.ran_at || c.created_at)}</td>
-                        <td className="mono small">{(c.output || "").slice(0, 160)}</td>
+                        <td className="mono small">
+                          {(c.output || "").length > 160 || (c.output || "").includes("\n") ? (
+                            <button className="btn ghost sm" style={{ textAlign: "left", whiteSpace: "normal", fontFamily: "inherit" }}
+                              title={t("Vollständige Ausgabe anzeigen")} onClick={() => setOpenCmd(openCmd === c.id ? null : c.id)}>
+                              {openCmd === c.id ? "▾ " : "▸ "}{(c.output || "").split("\n")[0].slice(0, 160)}
+                            </button>
+                          ) : c.output}
+                        </td>
                       </tr>
+                      {openCmd === c.id && (
+                        <tr><td colSpan={5}><pre className="code-block" style={{ whiteSpace: "pre-wrap", margin: 0 }}>{c.output}</pre></td></tr>
+                      )}
+                      </Fragment>
                     ))}
                   </tbody>
                 </table>
