@@ -6,6 +6,11 @@ All notable changes to Roster are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows agent log: `C:\ProgramData\Roster\agent.log` stayed empty on every Windows service since 0.18.12. The agent wrote to stderr first, which a service doesn't have, and the combined writer stopped there; it now writes only to the file (#42).
+- "Install winget" on Windows Server: administrators could not run winget from the console ("access denied") because the package folder only allows the system; the task now grants administrators read and execute there, as the community script winget-install does. If the installation fails while a reboot is pending, the output says so, and an empty error from Repair-WinGetPackageManager now shows the full error record (#36).
+
 ## [0.42.1] - 2026-12-26
 
 ### Fixed

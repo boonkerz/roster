@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen an Roster stehen hier. Das Format folgt
 
 ## [Unreleased]
 
+### Behoben
+
+- Windows-Agent-Protokoll: `C:\ProgramData\Roster\agent.log` blieb seit 0.18.12 auf jedem Windows-Dienst leer. Der Agent schrieb zuerst nach stderr, das ein Dienst nicht hat, und der kombinierte Schreiber brach dort ab; jetzt schreibt er nur in die Datei (#42).
+- „winget installieren“ auf Windows Server: Administratoren konnten winget in der Konsole nicht starten („Zugriff verweigert“), weil der Paketordner nur dem System gehört; der Task gibt Administratoren dort Lesen und Ausführen, wie das Community-Skript winget-install. Scheitert die Installation bei ausstehendem Neustart, steht das in der Ausgabe, und ein leerer Fehler von Repair-WinGetPackageManager zeigt jetzt den vollständigen Fehlerdatensatz (#36).
+
 ## [0.42.1] - 2026-12-26
 
 ### Behoben
